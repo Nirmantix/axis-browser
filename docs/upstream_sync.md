@@ -227,7 +227,7 @@ the toolchain, approved apart from the upstream merge. Runtime dependencies:
 - `@modelcontextprotocol/sdk` `^1.30.0`
 - `@toon-format/toon` `^4.1.1`
 - `axi-sdk-js` `^0.1.12`
-- `chrome-devtools-mcp` `1.9.0` — exact, no caret: the bridge resolves and spawns
+- `chrome-devtools-mcp` `1.14.0` — exact, no caret: the bridge resolves and spawns
   this package-local install instead of a global one or `npx …@latest`
 
 Dev dependencies:
@@ -242,7 +242,7 @@ Dev dependencies:
 
 `engines.node` is `>=22.13`. This **drops** the old `>=20.11` promise, which had
 no browser-path CI coverage; CI now proves the floor on a packed tarball under
-Node 22.13. Neither MCP 1.9.0 (`^20.19.0 || ^22.12.0 || >=23`) nor pnpm 12.5.1
+Node 22.13. Neither MCP 1.14.0 (`^20.19.0 || ^22.12.0 || >=23`) nor pnpm 12.5.1
 (`>=18`) independently requires 22.13 — it is an alignment decision, not a
 transitive minimum. Standalone BrowserBay still supports Node 20 without Axis.
 
@@ -288,7 +288,8 @@ has a decided answer rather than being left to rot:
     therefore unreachable for a _narrower_ reason than "ajv is absent" — do not
     restate it that way, and re-measure if a schema with `$id`/`$ref` ever joins
     the validated path.
-  - `chrome-devtools-mcp@1.9.0` is a **separate spawned process** that resolves
+  - `chrome-devtools-mcp@1.9.0` (measurement predates the 1.14.0 pin; re-measure
+    on the next bump) is a **separate spawned process** that resolves
     the same SDK copy out of this tree, so the bridge's trace proves nothing
     about it and it needs its own. Driven through a real `initialize` +
     `tools/list` handshake it resolved 88 modules and loaded no ajv, `fast-uri`,

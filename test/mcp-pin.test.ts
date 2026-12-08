@@ -18,10 +18,10 @@ import {
  * assert against a build that was not on disk.
  */
 
-// <packageRoot>/build/src/bin/chrome-devtools-mcp.js → four levels up.
+// <packageRoot>/out/Default/gen/src/bin/chrome-devtools-mcp.js → six levels up.
 const mcpEntry = resolveBundledMcpPath();
 const packageRoot = mcpEntry
-  ? dirname(dirname(dirname(dirname(mcpEntry))))
+  ? dirname(dirname(dirname(dirname(dirname(dirname(mcpEntry))))))
   : null;
 
 function readInstalled(...segments: string[]): string {
@@ -33,9 +33,9 @@ function readInstalled(...segments: string[]): string {
 describe("the pinned chrome-devtools-mcp dependency", () => {
   it("is installed and is the entry the bridge will spawn", () => {
     expect(mcpEntry).not.toBeNull();
-    expect(mcpEntry!.endsWith("build/src/bin/chrome-devtools-mcp.js")).toBe(
-      true,
-    );
+    expect(
+      mcpEntry!.endsWith("out/Default/gen/src/bin/chrome-devtools-mcp.js"),
+    ).toBe(true);
   });
 
   it("matches the exact version this package declares", () => {
@@ -58,7 +58,14 @@ describe("the pinned chrome-devtools-mcp dependency", () => {
     // `network` prints request and response headers to the caller. The flag is
     // verified against the installed option table rather than a remembered
     // --help transcript, so a bump that renames or drops it fails here.
-    const options = readInstalled("build", "src", "config", "mcp-options.js");
+    const options = readInstalled(
+      "out",
+      "Default",
+      "gen",
+      "src",
+      "config",
+      "mcp-options.js",
+    );
     expect(options).toContain("redactNetworkHeaders");
     expect(buildTransportArgs()).toContain("--redactNetworkHeaders");
   });
@@ -66,7 +73,14 @@ describe("the pinned chrome-devtools-mcp dependency", () => {
   it("really takes WebSocket headers only through argv", () => {
     // This is why CHROME_DEVTOOLS_AXI_WS_HEADERS is refused by default: the only
     // interface the pinned build offers puts the secret in the process table.
-    const options = readInstalled("build", "src", "config", "mcp-options.js");
+    const options = readInstalled(
+      "out",
+      "Default",
+      "gen",
+      "src",
+      "config",
+      "mcp-options.js",
+    );
     expect(options).toContain("wsHeaders");
     expect(options).not.toContain("wsHeadersFile");
     expect(options).not.toMatch(/wsHeadersEnv/);
@@ -77,7 +91,14 @@ describe("the pinned chrome-devtools-mcp dependency", () => {
     // server precisely because the official build has no listener or proxy flag.
     // If a future version adds one, this fails and the docs should stop calling
     // it unsupported.
-    const options = readInstalled("build", "src", "config", "mcp-options.js");
+    const options = readInstalled(
+      "out",
+      "Default",
+      "gen",
+      "src",
+      "config",
+      "mcp-options.js",
+    );
     expect(options).not.toContain("serverUrl");
     expect(options).not.toContain("httpPort");
   });
@@ -89,14 +110,20 @@ describe("the pinned chrome-devtools-mcp dependency", () => {
     // fetched with npx and there was no build on disk to assert against. With the
     // dependency pinned and installed, a bump that rewords them fails here
     // instead of quietly degrading every missing-page error into a generic one.
-    const context = readInstalled("build", "src", "McpContext.js");
+    const context = readInstalled(
+      "out",
+      "Default",
+      "gen",
+      "src",
+      "McpContext.js",
+    );
     expect(context).toContain("No page found");
     expect(context).toContain("The selected page has been closed.");
   });
 
   it("keeps the pinned specifier free of any floating version", () => {
     expect(PINNED_MCP_ENTRY).toBe(
-      "chrome-devtools-mcp/build/src/bin/chrome-devtools-mcp.js",
+      "chrome-devtools-mcp/out/Default/gen/src/bin/chrome-devtools-mcp.js",
     );
     expect(PINNED_MCP_ENTRY).not.toMatch(/latest|\*|\^|~/);
   });

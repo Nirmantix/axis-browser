@@ -620,10 +620,12 @@ describe("resolveTransportSpec", () => {
 
   it("spawns node directly when CHROME_DEVTOOLS_AXI_MCP_PATH is set", () => {
     process.env.CHROME_DEVTOOLS_AXI_MCP_PATH =
-      "/opt/mcp/build/src/bin/chrome-devtools-mcp.js";
+      "/opt/mcp/out/Default/gen/src/bin/chrome-devtools-mcp.js";
     const spec = resolveTransportSpec();
     expect(spec.command).toBe(process.execPath);
-    expect(spec.args[0]).toBe("/opt/mcp/build/src/bin/chrome-devtools-mcp.js");
+    expect(spec.args[0]).toBe(
+      "/opt/mcp/out/Default/gen/src/bin/chrome-devtools-mcp.js",
+    );
     expect(spec.args).not.toContain("-y");
     expect(spec.args).toContain("--redactNetworkHeaders");
     // Preserves the mcp-specific args
@@ -968,7 +970,7 @@ describe("resolveBundledMcpPath", () => {
 
   it("names the package entry, never a floating version", () => {
     expect(PINNED_MCP_ENTRY).toBe(
-      "chrome-devtools-mcp/build/src/bin/chrome-devtools-mcp.js",
+      "chrome-devtools-mcp/out/Default/gen/src/bin/chrome-devtools-mcp.js",
     );
     expect(PINNED_MCP_ENTRY).not.toContain("latest");
   });
@@ -980,9 +982,9 @@ describe("resolveBundledMcpPath", () => {
     const resolved = resolveBundledMcpPath();
 
     expect(resolved).not.toBeNull();
-    expect(resolved!.endsWith("build/src/bin/chrome-devtools-mcp.js")).toBe(
-      true,
-    );
+    expect(
+      resolved!.endsWith("out/Default/gen/src/bin/chrome-devtools-mcp.js"),
+    ).toBe(true);
     expect(existsSync(resolved!)).toBe(true);
     const spec = resolveTransportSpec();
     expect(spec.command).toBe(process.execPath);

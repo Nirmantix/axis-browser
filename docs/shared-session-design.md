@@ -36,7 +36,7 @@ That makes the entire port-squatting failure class *structurally impossible*.
 >
 > *(Superseded 2026-09-27: `CHROME_DEVTOOLS_AXI_MODE` is now first-class in
 > `src/mode.ts`, read by the bridge, CLI, and doctor. The transport still comes from
-> `chrome-devtools-mcp`, pinned at exactly 1.9.0 and spawned package-locally.)*
+> `chrome-devtools-mcp`, pinned at exactly 1.14.0 and spawned package-locally.)*
 
 That mode was never reachable, because `CHROME_DEVTOOLS_AXI_BROWSER_URL` shadows it at
 `src/bridge.ts:494`. *(at writing; mode inference is now `resolveMode()` in `src/mode.ts`,
@@ -810,7 +810,7 @@ Ulaa (pid 96228) untouched.
 
 **Caveat that remains:** the pipe transport is supplied by upstream `chrome-devtools-mcp`,
 not by axis. An upstream change to its default launch could still alter behavior without
-any axis change — which is why the fork pins `chrome-devtools-mcp` at exactly **1.9.0**,
+any axis change — which is why the fork pins `chrome-devtools-mcp` at exactly **1.14.0**,
 spawns it package-locally (default stdio mode; an explicit `CHROME_DEVTOOLS_AXI_MCP_PATH`
 override selects the operator's chosen build), and has `doctor` assert mode and transport
 explicitly.

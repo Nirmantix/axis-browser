@@ -50,10 +50,10 @@
     "node": ">=22.13"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.30.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@toon-format/toon": "^4.1.1",
     "axi-sdk-js": "^0.1.12",
-    "chrome-devtools-mcp": "1.9.0"
+    "chrome-devtools-mcp": "1.14.0"
   },
   "devDependencies": {
     "@types/node": "^22.20.4",

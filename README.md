@@ -773,7 +773,7 @@ Axis reaches it:
    it with only `--server-url=<URL>` — one proxy child per named bridge.
 
 **Neither mode works with the official `chrome-devtools-mcp` build this fork pins.**
-Verified against `chrome-devtools-mcp@1.9.0`: its CLI exposes no `--http-port` and
+Verified against `chrome-devtools-mcp@1.14.0`: its CLI exposes no `--http-port` and
 no `--server-url`/`--serverUrl`, so a shared endpoint requires a server build that
 adds them (for example the proxy mode proposed in
 [ChromeDevTools/chrome-devtools-mcp#2733](https://github.com/ChromeDevTools/chrome-devtools-mcp/pull/2733)).
@@ -815,7 +815,7 @@ export CHROME_DEVTOOLS_AXI_WS_HEADERS='{"Authorization":"Bearer token"}'
 export CHROME_DEVTOOLS_AXI_ALLOW_WS_HEADERS_ARGV=1
 ```
 
-> **Why that second variable exists.** `chrome-devtools-mcp` 1.9.0 accepts
+> **Why that second variable exists.** `chrome-devtools-mcp` 1.14.0 accepts
 > WebSocket headers only as a command-line argument (verified against the pinned
 > build: there is no header-file or env-var interface). Anything in argv is
 > readable by every other process on the machine through the process table, so
@@ -827,7 +827,7 @@ export CHROME_DEVTOOLS_AXI_ALLOW_WS_HEADERS_ARGV=1
 ### Which chrome-devtools-mcp runs
 
 The bridge spawns the `chrome-devtools-mcp` this package pins as an exact
-dependency (`1.9.0`), resolved through Node's own module resolver and started
+dependency (`1.14.0`), resolved through Node's own module resolver and started
 with `process.execPath`. There is no `npx -y chrome-devtools-mcp@latest`
 fallback and no scan of your npm global prefix. Both existed before and both
 meant unreviewed code could run at bridge startup: the first downloaded whatever
