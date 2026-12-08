@@ -1067,7 +1067,7 @@ const DEFAULT_MCP_PATH_PROBE: McpPathProbe = {
  * directly; it is the same file the package's own `bin` entry points at.
  */
 export const PINNED_MCP_ENTRY =
-  "chrome-devtools-mcp/build/src/bin/chrome-devtools-mcp.js";
+  "chrome-devtools-mcp/out/Default/gen/src/bin/chrome-devtools-mcp.js";
 
 /** Absolute path of the pinned MCP entry, or null when it is not installed. */
 export function resolveBundledMcpPath(
