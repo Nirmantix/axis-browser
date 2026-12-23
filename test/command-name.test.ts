@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -16,7 +16,10 @@ import { describe, expect, it } from "vitest";
  * bins together with the primary named first.
  */
 
-const SCAN_ROOTS = ["src", "README.md", "docs", "prompts", "local-site"];
+// `local-site` is the operator's own guide: gitignored, so only some checkouts have it.
+const SCAN_ROOTS = ["src", "README.md", "docs", "prompts", "local-site"].filter(
+  (root) => root !== "local-site" || existsSync(root),
+);
 
 /** An invocation shape: the alias followed by something you would type. */
 const INVOCATION = /chrome-devtools-axi\s+[-<[A-Za-z]/;

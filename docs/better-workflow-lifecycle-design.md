@@ -91,7 +91,7 @@ done
 ```
 
 Every command below uses `"$BB"`. The same snippet appears verbatim in the
-`prompts/` entry points and on the microsite, so agents and operators resolve the
+`prompts/` entry points, so agents and operators resolve the
 path identically — and a test pins it to the CLI's own candidate list.
 
 Once available, `$BB/SKILL.md` remains the router. The prompt table above maps
@@ -175,7 +175,7 @@ The `;abhealth` prompt adds the read-only content audit:
 - scripts
 - README files
 - workflow docs
-- microsite pages
+- the local guide site, if this checkout has one
 
 The audit phase does not edit tracked files, commit, push, or update tools.
 
@@ -188,8 +188,6 @@ ownership.
   contract tests.
 - Nested `skills/browser-bay/` repo: `node --test test/*.node.mjs` covers
   verified-run and prerequisite script behavior.
-- Microsite: open `local-site/index.html` locally and check navigation
-  links before publishing changed pages.
 
 Do not claim the parent Vitest suite validates shell scripts or nested skill
 behavior. Use the targeted tests above.

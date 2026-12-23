@@ -307,6 +307,10 @@ Versions `0.1.18` and below, and everything under
 
 ### Removed
 
+- **the guide site is no longer part of the repository.** It was an operator's own
+  guide, never a hosted page. `README.md` and `docs/` hold the public
+  documentation. Its validator (`scripts/validate_static_site.py`) and the
+  `microsite` CI job went with it
 - dead exports with no caller in `src/` or `bin/`, which nothing outside could
   reach either — the package publishes no library entrypoint, only `bin`:
   `installHooks` (superseded by the explicit `setup hooks` command),

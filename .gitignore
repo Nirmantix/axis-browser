@@ -24,6 +24,9 @@ chrome-devtools-axi-repomix-full.xml
 skills/*
 personal-browser-automation-guide.md
 
+# The operator's own guide site: local only, never published
+local-site/
+
 # Vendored browser tools (installed standalone, not part of this repo)
 browser-harness/
 

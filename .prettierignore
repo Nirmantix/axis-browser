@@ -9,7 +9,3 @@ pnpm-lock.yaml
 skills/
 browserbase-skills/
 .local-docs/
-
-# Hand-maintained static site: formatted for readability by hand, and
-# reflowing it would churn every page for no reviewable gain.
-local-site/

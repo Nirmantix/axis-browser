@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { existsSync } from "node:fs";
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -76,6 +77,15 @@ function htmlCodeBlocks(source: string): string[] {
   ];
 }
 
+/** The operator's own guide site is gitignored, so only some checkouts have it. */
+async function sitePages(): Promise<string[]> {
+  const site = join(repoRoot, "local-site");
+  if (!existsSync(site)) return [];
+  return (await readdir(site))
+    .filter((name) => name.endsWith(".html"))
+    .map((name) => join("local-site", name));
+}
+
 async function docFiles(): Promise<Array<{ path: string; blocks: string[] }>> {
   const files: Array<{ path: string; blocks: string[] }> = [];
 
@@ -95,10 +105,7 @@ async function docFiles(): Promise<Array<{ path: string; blocks: string[] }>> {
     files.push({ path, blocks: markdownCodeBlocks(source) });
   }
 
-  const html = (await readdir(join(repoRoot, "local-site")))
-    .filter((name) => name.endsWith(".html"))
-    .map((name) => join("local-site", name));
-  for (const path of html) {
+  for (const path of await sitePages()) {
     const source = await readFile(join(repoRoot, path), "utf8");
     files.push({ path, blocks: htmlCodeBlocks(source) });
   }
@@ -196,13 +203,9 @@ describe("browser-bay path resolution in documented commands", () => {
    * would be worse documentation, not safer.
    */
   it("each microsite <pre> that runs $BB is self-contained", async () => {
-    const pages = (await readdir(join(repoRoot, "local-site")))
-      .filter((name) => name.endsWith(".html"))
-      .map((name) => join("local-site", name));
-
     const offenders: string[] = [];
 
-    for (const path of pages) {
+    for (const path of await sitePages()) {
       const source = await readFile(join(repoRoot, path), "utf8");
       for (const block of source.match(/<pre\b[\s\S]*?<\/pre>/g) ?? []) {
         if (BB_PATH.test(block) && !block.includes(RESOLVER_HEAD)) {
