@@ -45,7 +45,7 @@ Phase 1: tool update audit
 - Never update project-local dependencies from this repo-level audit.
 
 Phase 2: content consistency audit
-- Review prompts, SKILL.md, browser-bay references, scripts, README files, workflow docs, and microsite docs.
+- Review prompts, SKILL.md, browser-bay references, scripts, README files, workflow docs, and the local guide site if this checkout has one.
 - Use official sources for latest tool behavior, install commands, changelogs, and deprecations.
 - Identify outdated, missing, conflicting, or hallucination-prone instructions.
 
