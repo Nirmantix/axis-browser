@@ -16,13 +16,7 @@ import { describe, expect, it } from "vitest";
  * bins together with the primary named first.
  */
 
-const SCAN_ROOTS = [
-  "src",
-  "README.md",
-  "docs",
-  "prompts",
-  "project-guide-site",
-];
+const SCAN_ROOTS = ["src", "README.md", "docs", "prompts", "local-site"];
 
 /** An invocation shape: the alias followed by something you would type. */
 const INVOCATION = /chrome-devtools-axi\s+[-<[A-Za-z]/;

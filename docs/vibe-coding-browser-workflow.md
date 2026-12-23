@@ -23,7 +23,7 @@ stacks, shell aliases, or machine-specific helpers.
 
 If this checkout includes `skills/browser-bay/`, use that nested skill for multi-tool browser
 tasks, verified runs, reusable workflow scripts, protected site guidance, or tool comparison.
-For skill portability and setup routes, use `project-guide-site/setup.html` or
+For skill portability and setup routes, use `local-site/setup.html` or
 `skills/browser-bay/README.md`.
 
 If this checkout includes `prompts/`, the `;absetup`, `;abcheck`, `;abuse`, and `;abhealth`

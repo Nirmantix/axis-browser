@@ -188,7 +188,7 @@ ownership.
   contract tests.
 - Nested `skills/browser-bay/` repo: `node --test test/*.node.mjs` covers
   verified-run and prerequisite script behavior.
-- Microsite: open `project-guide-site/index.html` locally and check navigation
+- Microsite: open `local-site/index.html` locally and check navigation
   links before publishing changed pages.
 
 Do not claim the parent Vitest suite validates shell scripts or nested skill

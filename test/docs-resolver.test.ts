@@ -95,9 +95,9 @@ async function docFiles(): Promise<Array<{ path: string; blocks: string[] }>> {
     files.push({ path, blocks: markdownCodeBlocks(source) });
   }
 
-  const html = (await readdir(join(repoRoot, "project-guide-site")))
+  const html = (await readdir(join(repoRoot, "local-site")))
     .filter((name) => name.endsWith(".html"))
-    .map((name) => join("project-guide-site", name));
+    .map((name) => join("local-site", name));
   for (const path of html) {
     const source = await readFile(join(repoRoot, path), "utf8");
     files.push({ path, blocks: htmlCodeBlocks(source) });
@@ -196,9 +196,9 @@ describe("browser-bay path resolution in documented commands", () => {
    * would be worse documentation, not safer.
    */
   it("each microsite <pre> that runs $BB is self-contained", async () => {
-    const pages = (await readdir(join(repoRoot, "project-guide-site")))
+    const pages = (await readdir(join(repoRoot, "local-site")))
       .filter((name) => name.endsWith(".html"))
-      .map((name) => join("project-guide-site", name));
+      .map((name) => join("local-site", name));
 
     const offenders: string[] = [];
 
